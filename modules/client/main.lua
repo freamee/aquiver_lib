@@ -1,20 +1,18 @@
-local CFXClient = {}
+AQC = {}
 
-CFXClient.Entity = require("modules.client.classes.index")
-CFXClient.Animation = require("modules.client.animation.index")
-CFXClient.Graphics = require("modules.client.game.Graphics")
-CFXClient.Game = require("modules.client.game.Game")
-CFXClient.GameplayCamera = require("modules.client.game.GameplayCamera")
+AQC.Entity = require("modules.client.classes.index")
+AQC.Animation = require("modules.client.animation.index")
+AQC.Graphics = require("modules.client.game.Graphics")
+AQC.Game = require("modules.client.game.Game")
+AQC.GameplayCamera = require("modules.client.game.GameplayCamera")
 
 ---@param newState boolean
-CFXClient.SetCursorState = function(newState)
+AQC.SetCursorState = function(newState)
     return exports.aquiver_lib:SetCursorState(newState)
 end
-CFXClient.GetCursorState = function()
+AQC.GetCursorState = function()
     return exports.aquiver_lib:GetCursorState()
 end
-CFXClient.ToggleCursorState = function()
+AQC.ToggleCursorState = function()
     return exports.aquiver_lib:ToggleCursorState()
 end
-
-return CFXClient

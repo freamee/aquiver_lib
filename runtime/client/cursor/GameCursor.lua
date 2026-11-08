@@ -6,6 +6,8 @@ function GameCursor:set(newState)
 
     self._currentState = newState
 
+    TriggerEvent("aqv::onCursorStateChange", newState)
+
     Citizen.CreateThread(function()
         while self._currentState do
             if not IsNuiFocused() then

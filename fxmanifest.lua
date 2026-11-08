@@ -22,6 +22,12 @@ server_scripts {
 }
 
 files {
-    "txd/**",
-    "runtime/client/**"
+    "txd/**/*",
+
+    -- Runtime
+    "runtime/client/**/*",
+
+    -- Modules
+    "modules/client/**/*",
+    "modules/shared/**/*"
 }

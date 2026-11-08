@@ -1,16 +1,16 @@
-local CFXShared = {}
+local AQ = {}
 
-CFXShared.Debug = false
+AQ.Debug = false
 
-CFXShared.Math = require("modules.shared.math.index")
-CFXShared.Animation = require("modules.shared.animation.index")
-CFXShared.Timing = require("modules.shared.timing.index")
-CFXShared.Tick = require("modules.shared.Tick")
-CFXShared.SmoothNumber = require("modules.shared.SmoothNumber")
-CFXShared.Color = require("modules.shared.Color")
+AQ.Math = require("modules.shared.math.index")
+AQ.Animation = require("modules.shared.animation.index")
+AQ.Timing = require("modules.shared.timing.index")
+AQ.Tick = require("modules.shared.Tick")
+AQ.SmoothNumber = require("modules.shared.SmoothNumber")
+AQ.Color = require("modules.shared.Color")
 
-CFXShared.IsShowcaseServer = function()
+AQ.IsShowcaseServer = function()
     return GetConvarBool("aquiver_showcase_server", false)
 end
 
-return CFXShared
+return AQ
