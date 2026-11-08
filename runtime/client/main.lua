@@ -1,4 +1,5 @@
 local Cursor = require("runtime.client.cursor.GameCursor")
+local Sound = require("runtime.client.sound.index")
 
 local txd = CreateRuntimeTxd("aquiver_lib")
 CreateRuntimeTextureFromImage(txd, "interaction_bg", "txd/interaction_bg.png")
@@ -8,6 +9,18 @@ local font = RegisterFontId("Rajdhani")
 
 print("Created Runtime Texture Image")
 
+-- Sound
+exports("PlaySoundAt", function(...)
+    return Sound.PlayAt(...)
+end)
+exports("PlaySoundAtNet", function(...)
+    return Sound.PlayAtNet(...)
+end)
+RegisterNetEvent("aqv:sound:playAt", function(...)
+    Sound:playAt(...)
+end)
+
+-- Cursor
 exports("SetCursorState", function(...)
     return Cursor:set(...)
 end)
@@ -17,8 +30,6 @@ end)
 exports("ToggleCursorState", function()
     return Cursor:toggle()
 end)
-
-print("[AQUIVER_CFX_CLIENT]: RUNTIME LOADED")
 
 -- ---@param position vector2
 -- ---@param text string
