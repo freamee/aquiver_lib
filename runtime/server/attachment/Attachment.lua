@@ -1,3 +1,6 @@
+local AttachmentSfx = require("runtime.server.attachment.AttachmentSfx")
+local AttachmentPtfx = require("runtime.server.attachment.AttachmentPtfx")
+
 ---@class S_Attachment : OxClass
 ---@field private _targetSource number
 ---@field private _id string
@@ -20,8 +23,8 @@ function Attachment:constructor(targetSource, id, modelHash, position, rotation)
     self._rotation = rotation
     self._boneIndex = -1
     self._collision = false
-    self._sfxList={}
-    self._ptfxList={}
+    self._sfxList = {}
+    self._ptfxList = {}
 end
 
 function Attachment:getId()
@@ -30,6 +33,38 @@ end
 
 function Attachment:getSource()
     return self._targetSource
+end
+
+---@param id string
+---@param audioName string
+---@param audioRef string
+function Attachment:addSfx(id, audioName, audioRef)
+    local sfx = AttachmentSfx:new(id, audioName, audioRef)
+
+    self._sfxList[sfx:getId()] = sfx
+
+    return sfx
+end
+
+---@param id string
+function Attachment:removeSfx(id)
+    self._sfxList[id] = nil
+end
+
+---@param id string
+---@param dictionary string
+---@param name string
+function Attachment:addPtfx(id, dictionary, name)
+    local ptfx = AttachmentPtfx:new(id, dictionary, name)
+
+    self._ptfxList[ptfx:getId()] = ptfx
+
+    return ptfx
+end
+
+---@param id string
+function Attachment:removePtfx(id)
+    self._ptfxList[id] = nil
 end
 
 ---@param position? vector3
@@ -59,12 +94,12 @@ function Attachment:serialize()
     local ptfx = {}
     local sfx = {}
 
-    for k,v in pairs(self._ptfxList) do
-        ptfx[#ptfx+1] = v:serialize()
+    for k, v in pairs(self._ptfxList) do
+        ptfx[#ptfx + 1] = v:serialize()
     end
 
-    for k,v in pairs(self._sfxList) do
-        sfx[#sfx+1] = v:serialize()
+    for k, v in pairs(self._sfxList) do
+        sfx[#sfx + 1] = v:serialize()
     end
 
     return {

@@ -49,4 +49,4 @@ function AttachmentPtfx:serialize()
     }
 end
 
-return Particle
+return AttachmentPtfx

@@ -12,7 +12,7 @@ Service._attachments = {}
 ---@param modelHash string
 ---@param position vector3
 ---@param rotation vector3
-function Service.Create(targetSource, id, modelHash, position,rotation)
+function Service.Create(targetSource, id, modelHash, position, rotation)
     local attachment = Attachment:new(targetSource, id, modelHash, position, rotation)
 end
 
