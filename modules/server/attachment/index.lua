@@ -1,6 +1,4 @@
 local Attachment = require("modules.server.attachment.Attachment")
-local AttachmentPtfx = require("modules.server.attachment.AttachmentPtfx")
-local AttachmentSfx = require("modules.server.attachment.AttachmentSfx")
 
 local Service = {}
 
@@ -13,16 +11,59 @@ Service._revision = 0
 ---@param modelHash string
 ---@param position vector3
 ---@param rotation vector3
-function Service.Create(targetSource, id, modelHash, position, rotation)
+---@param boneIndex number
+function Service.Create(targetSource, id, modelHash, position, rotation, boneIndex)
     local entities = Service.GetAll(targetSource)
 
     local attachment = Attachment:new(targetSource, id, modelHash, position, rotation)
+
+    attachment:setBoneIndex(boneIndex)
 
     entities[attachment:getId()] = attachment
 
     Service._attachments[targetSource] = entities
 
+    Service.Publish(targetSource, id)
+
     return attachment
+end
+
+---@param targetSource number
+---@param id string
+function Service.Remove(targetSource, id)
+    local entities = Service.GetAll(targetSource)
+
+    entities[id] = nil
+
+    if not next(entities) then
+        Service._attachments[targetSource] = nil
+    end
+end
+
+---@param targetSource number
+function Service.Clear(targetSource)
+    Service._attachments[targetSource] = nil
+end
+
+---@param targetSource number
+---@param id string
+---@param position vector3
+---@param rotation vector3
+---@param boneIndex number
+function Service.Modify(targetSource, id, position, rotation, boneIndex)
+    local attachment = Service.Get(targetSource, id)
+
+    if attachment then
+        attachment:setPosition(position)
+        attachment:setRotation(rotation)
+        attachment:setBoneIndex(boneIndex)
+
+        Service.Publish(targetSource, id)
+
+        return true
+    end
+
+    return false
 end
 
 ---@param targetSource number
@@ -33,6 +74,8 @@ function Service.SetBoneIndex(targetSource, id, boneIndex)
 
     if attachment then
         attachment:setBoneIndex(boneIndex)
+
+        Service.Publish(targetSource, id)
 
         return true
     end
@@ -49,6 +92,8 @@ function Service.SetPosition(targetSource, id, position)
     if attachment then
         attachment:setPosition(position)
 
+        Service.Publish(targetSource, id)
+
         return true
     end
 
@@ -62,22 +107,14 @@ function Service.SetRotation(targetSource, id, rotation)
     local attachment = Service.Get(targetSource, id)
 
     if attachment then
-        attachment:setRotation(position)
+        attachment:setRotation(rotation)
+
+        Service.Publish(targetSource, id)
 
         return true
     end
 
     return false
-end
-
----@param targetSource number
----@param id string
-function Service.Remove(targetSource, id)
-    local entities = Service.GetAll(targetSource)
-
-    entities[id] = nil
-
-    Service._attachments[targetSource] = entities
 end
 
 ---@param targetSource number
@@ -90,6 +127,8 @@ function Service.AddSfx(targetSource, id, sfx, audioName, audioRef)
 
     if attachment then
         attachment:addSfx(sfx, audioName, audioRef)
+
+        Service.Publish(targetSource, id)
 
         return true
     end
@@ -104,7 +143,9 @@ function Service.RemoveSfx(targetSource, id, sfx)
     local attachment = Service.Get(targetSource, id)
 
     if attachment then
-        attachment:removePtfx(sfx)
+        attachment:removeSfx(sfx)
+
+        Service.Publish(targetSource, id)
 
         return true
     end
@@ -123,6 +164,8 @@ function Service.AddPtfx(targetSource, id, ptfx, dictionary, name)
     if attachment then
         attachment:addPtfx(ptfx, dictionary, name)
 
+        Service.Publish(targetSource, id)
+
         return true
     end
 
@@ -137,6 +180,8 @@ function Service.RemovePtfx(targetSource, id, ptfx)
 
     if attachment then
         attachment:removePtfx(ptfx)
+
+        Service.Publish(targetSource, id)
 
         return true
     end
@@ -160,9 +205,13 @@ function Service.SetPtfxPosition(targetSource, id, ptfx, position, rotation, sca
             particle:setPosition(position)
             particle:setRotation(rotation)
             particle:setScale(scale)
+
+            Service.Publish(targetSource, id)
+
+            return true
         end
 
-        return true
+        return false
     end
 
     return false
@@ -185,15 +234,15 @@ function Service.Publish(targetSource, id)
     local attachment = Service.Get(targetSource, id)
 
     if attachment then
-        self._revision = self._revision + 1
+        Service._revision = Service._revision + 1
 
         TriggerClientEvent(
-            "aqv:attachment:publish",
+            GetCurrentResourceName() .. "aqv:attachment:publish",
             -1,
             targetSource,
             id,
             attachment:serialize(),
-            self._revision
+            Service._revision
         )
 
         return true
