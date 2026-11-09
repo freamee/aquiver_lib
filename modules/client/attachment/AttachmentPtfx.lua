@@ -1,5 +1,3 @@
-local Element = require("lua.client.Element")
-
 -- Keep a dictionary requested until all waiting particles have finished loading.
 local assetUsers = {}
 
@@ -22,6 +20,7 @@ end
 ---@field private _handle number?
 ---@field private _generation number
 ---@field private _releaseAsset? fun()
+---@field private _destroyed boolean
 local AttachmentPtfx = lib.class("AQC_AttachmentPtfx")
 
 ---@param id string
@@ -32,6 +31,15 @@ function AttachmentPtfx:constructor(id, dictionary, name)
     self._dictionary = dictionary
     self._name = name
     self._generation = 0
+    self._destroyed = false
+end
+
+function AttachmentPtfx:getId()
+    return self._id
+end
+
+function AttachmentPtfx:isDestroyed()
+    return self._destroyed
 end
 
 function AttachmentPtfx:getDictionary()
@@ -69,19 +77,19 @@ function AttachmentPtfx:_requestAsset()
     return release
 end
 
----@param element C_ElementProp
+---@param attachment AQC_Attachment
 ---@param position vector3
 ---@param rotation vector3
 ---@param scale? number
 ---@return boolean
-function AttachmentPtfx:startOn(element, position, rotation, scale)
+function AttachmentPtfx:attach(attachment, position, rotation, scale)
     self:stop()
 
-    if self:isDestroyed() or element:isDestroyed() then
+    if self:isDestroyed() or attachment:isDestroyed() then
         return false
     end
 
-    local entity = element:getScriptId()
+    local entity = attachment:getScriptId()
     if not entity or not DoesEntityExist(entity) then
         return false
     end
@@ -92,7 +100,7 @@ function AttachmentPtfx:startOn(element, position, rotation, scale)
             return true
         end
 
-        if element:isDestroyed() then
+        if attachment:isDestroyed() or attachment:getScriptId() ~= entity then
             return true
         end
 
@@ -148,6 +156,15 @@ function AttachmentPtfx:startOn(element, position, rotation, scale)
     return true
 end
 
+---@param attachment AQC_Attachment
+---@param position vector3
+---@param rotation vector3
+---@param scale? number
+---@return boolean
+function AttachmentPtfx:startOn(attachment, position, rotation, scale)
+    return self:attach(attachment, position, rotation, scale)
+end
+
 function AttachmentPtfx:stop()
     self._generation = self._generation + 1
 
@@ -166,15 +183,8 @@ function AttachmentPtfx:destroy()
         return
     end
 
-    Element.destroy(self)
+    self._destroyed = true
     self:stop()
-
-    local attachment = self:getAttachment()
-    self:setAttachment(nil)
-
-    if attachment then
-        attachment:removeParticle(self:getId())
-    end
 end
 
 return AttachmentPtfx

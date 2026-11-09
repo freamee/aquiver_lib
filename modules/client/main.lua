@@ -1,5 +1,6 @@
 AQC = {}
 
+AQC.Attachment = require("modules.client.attachment.index")
 AQC.Entity = require("modules.client.classes.index")
 AQC.Animation = require("modules.client.animation.index")
 AQC.Graphics = require("modules.client.game.Graphics")

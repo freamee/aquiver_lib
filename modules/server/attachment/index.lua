@@ -1,6 +1,7 @@
 local Attachment = require("modules.server.attachment.Attachment")
 
 local Service = {}
+local eventPrefix = GetCurrentResourceName() .. "aqv:attachment:"
 
 ---@type table<number, table<string, AQ_Attachment>>
 Service._attachments = {}
@@ -38,11 +39,17 @@ function Service.Remove(targetSource, id)
     if not next(entities) then
         Service._attachments[targetSource] = nil
     end
+
+    Service._revision = Service._revision + 1
+    TriggerClientEvent(eventPrefix .. "remove", -1, targetSource, id, Service._revision)
 end
 
 ---@param targetSource number
 function Service.Clear(targetSource)
     Service._attachments[targetSource] = nil
+
+    Service._revision = Service._revision + 1
+    TriggerClientEvent(eventPrefix .. "clear", -1, targetSource, Service._revision)
 end
 
 ---@param targetSource number
@@ -108,6 +115,23 @@ function Service.SetRotation(targetSource, id, rotation)
 
     if attachment then
         attachment:setRotation(rotation)
+
+        Service.Publish(targetSource, id)
+
+        return true
+    end
+
+    return false
+end
+
+---@param targetSource number
+---@param id string
+---@param newState boolean
+function Service.SetCollisionState(targetSource, id, newState)
+    local attachment = Service.Get(targetSource, id)
+
+    if attachment then
+        attachment:setCollisionState(newState)
 
         Service.Publish(targetSource, id)
 
@@ -237,7 +261,7 @@ function Service.Publish(targetSource, id)
         Service._revision = Service._revision + 1
 
         TriggerClientEvent(
-            GetCurrentResourceName() .. "aqv:attachment:publish",
+            eventPrefix .. "publish",
             -1,
             targetSource,
             id,
@@ -250,5 +274,27 @@ function Service.Publish(targetSource, id)
 
     return false
 end
+
+require("modules.server.attachment.requests")(Service, eventPrefix)
+
+RegisterNetEvent(eventPrefix .. "requestSync", function()
+    local snapshot = {}
+
+    for targetSource, attachments in pairs(Service._attachments) do
+        local entities = {}
+
+        for id, attachment in pairs(attachments) do
+            entities[id] = attachment:serialize()
+        end
+
+        snapshot[targetSource] = entities
+    end
+
+    TriggerClientEvent(eventPrefix .. "sync", source, snapshot, Service._revision)
+end)
+
+AddEventHandler("playerDropped", function()
+    Service.Clear(source)
+end)
 
 return Service
