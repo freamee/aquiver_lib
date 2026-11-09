@@ -17,7 +17,7 @@ exports("PlaySoundAtNet", function(...)
     return Sound.PlayAtNet(...)
 end)
 RegisterNetEvent("aqv:sound:playAt", function(...)
-    Sound:playAt(...)
+    return Sound.PlayAt(...)
 end)
 
 -- Cursor

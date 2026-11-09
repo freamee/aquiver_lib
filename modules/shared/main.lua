@@ -1,4 +1,4 @@
-local AQ = {}
+AQ = {}
 
 AQ.Debug = false
 
@@ -12,5 +12,3 @@ AQ.Color = require("modules.shared.Color")
 AQ.IsShowcaseServer = function()
     return GetConvarBool("aquiver_showcase_server", false)
 end
-
-return AQ
