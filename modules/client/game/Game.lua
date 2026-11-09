@@ -2,7 +2,7 @@ local Game = {}
 
 ---@param ped number
 ---@param position vector3
-function Game:faceTo(ped, position)
+function Game.FaceTo(ped, position)
     local pedCoords = GetEntityCoords(ped)
     local entityCoords = position
 

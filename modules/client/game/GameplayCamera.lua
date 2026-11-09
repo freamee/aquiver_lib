@@ -1,23 +1,23 @@
 local GameplayCamera = {}
 
-function GameplayCamera:getPosition()
+function GameplayCamera.GetPosition()
     return GetGameplayCamCoord()
 end
 
-function GameplayCamera:getRotation()
+function GameplayCamera.GetRotation()
     return GetGameplayCamRot(2)
 end
 
-function GameplayCamera:getRelativePitch()
+function GameplayCamera.GetRelativePitch()
     return GetGameplayCamRelativePitch()
 end
 
-function GameplayCamera:getRelativeHeading()
+function GameplayCamera.GetRelativeHeading()
     return GetGameplayCamRelativeHeading()
 end
 
-function GameplayCamera:getDirection()
-    local rotation = self:getRotation()
+function GameplayCamera.GetDirection()
+    local rotation = GameplayCamera.GetRotation()
 
     local adjustedRotation = vector3(
         (math.pi / 180) * rotation.x,
@@ -34,8 +34,8 @@ function GameplayCamera:getDirection()
     return direction
 end
 
-function GameplayCamera:getForwardVector()
-    local rotation = self:getRotation()
+function GameplayCamera.GetForwardVector()
+    local rotation = GameplayCamera.GetRotation()
 
     local pitch = math.rad(rotation.x)
     local yaw = math.rad(rotation.z)

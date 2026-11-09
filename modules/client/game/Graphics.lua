@@ -7,7 +7,7 @@ local Graphics = {}
 ---@param scale number
 ---@param center boolean
 ---@param color? Color
-function Graphics:drawTextThisFrame2D(position, text, scale, center, color)
+function Graphics.DrawText2D(position, text, scale, center, color)
     color = color or Color:new(255, 255, 255, 255)
 
     SetTextScale(0.0, scale)
@@ -33,7 +33,7 @@ end
 ---@param scale number
 ---@param center boolean
 ---@param color? Color
-function Graphics:drawTextThisFrame3D(position, text, scale, center, color)
+function Graphics.DrawText3D(position, text, scale, center, color)
     color = color or Color:new(255, 255, 255, 255)
 
     SetTextScale(0.0, scale)
@@ -65,7 +65,7 @@ end
 ---@param bobUpAndDown? boolean
 ---@param faceCamera? boolean
 ---@param rotate? boolean
-function Graphics:drawMarker(type, position, scale, color, rotation, direction, bobUpAndDown, faceCamera, rotate)
+function Graphics.DrawMarker(type, position, scale, color, rotation, direction, bobUpAndDown, faceCamera, rotate)
     scale = scale or vector3(1.0, 1.0, 1.0)
     color = color or Color:new(255, 255, 255, 255)
     rotation = rotation or vector3(0, 0, 0)
@@ -108,7 +108,7 @@ end
 ---@param scale number
 ---@param color Color
 ---@param heading? number
-function Graphics:drawSprite3D(textureDict, textureName, position, scale, color, heading)
+function Graphics.DrawSprite3D(textureDict, textureName, position, scale, color, heading)
     local result, screenX, screenY = GetScreenCoordFromWorldCoord(position.x, position.y, position.z)
 
     if not result then return end
@@ -119,7 +119,7 @@ function Graphics:drawSprite3D(textureDict, textureName, position, scale, color,
 
     scale = (scale / distance) * 5
 
-    self:drawSprite2D(textureDict, textureName, vector2(screenX, screenY), scale, color, heading)
+    Graphics.DrawSprite2D(textureDict, textureName, vector2(screenX, screenY), scale, color, heading)
 end
 
 ---@param textureDict string
@@ -128,7 +128,7 @@ end
 ---@param scale number
 ---@param color Color
 ---@param heading? number
-function Graphics:drawSprite2D(textureDict, textureName, position, scale, color, heading)
+function Graphics.DrawSprite2D(textureDict, textureName, position, scale, color, heading)
     color = color or Color:new(255, 255, 255, 255)
     heading = heading or 0
 
@@ -168,7 +168,7 @@ end
 ---@param border? number
 ---@param color? Color
 ---@param bgColor? Color
-function Graphics:drawBar3D(position, percentage, width, height, border, color, bgColor)
+function Graphics.DrawBar3D(position, percentage, width, height, border, color, bgColor)
     local result, screenX, screenY = GetScreenCoordFromWorldCoord(
         position.x,
         position.y,
@@ -176,7 +176,7 @@ function Graphics:drawBar3D(position, percentage, width, height, border, color, 
     )
 
     if result then
-        self:drawBar2D(
+        Graphics.DrawBar2D(
             vector2(screenX, screenY),
             percentage,
             width,
@@ -195,7 +195,7 @@ end
 ---@param border? number
 ---@param color? Color
 ---@param bgColor? Color
-function Graphics:drawBar2D(position, percentage, width, height, border, color, bgColor)
+function Graphics.DrawBar2D(position, percentage, width, height, border, color, bgColor)
     width             = width or 0.03
     height            = height or 0.0065
     border            = border or 0.001
@@ -243,11 +243,11 @@ end
 ---@param sprite? [string, string, number, [number, number, number, number]]
 ---@param text? string
 ---@param interactionDistance? number
-function Graphics:drawInteractive3D(position, scale, cb, sprite, text, interactionDistance)
+function Graphics.DrawInteractive3D(position, scale, cb, sprite, text, interactionDistance)
     local response, screenX, screenY = GetScreenCoordFromWorldCoord(position.x, position.y, position.z)
 
     if response then
-        self:drawInteractive2D(
+        Graphics.DrawInteractive2D(
             position,
             vector2(screenX, screenY),
             scale,
@@ -266,7 +266,7 @@ end
 ---@param sprite? [string, string, number, [number, number, number, number]]
 ---@param text? string
 ---@param interactionDistance? number
-function Graphics:drawInteractive2D(worldPosition, position, scale, cb, sprite, text, interactionDistance)
+function Graphics.DrawInteractive2D(worldPosition, position, scale, cb, sprite, text, interactionDistance)
     interactionDistance = interactionDistance or 5.0
 
     local localPed = PlayerPedId()
@@ -297,7 +297,7 @@ function Graphics:drawInteractive2D(worldPosition, position, scale, cb, sprite, 
 
     local drawColor = isHovering and Color:new(50, 50, 50, alpha) or Color:new(25, 25, 25, alpha)
 
-    self:drawSprite2D(
+    Graphics.DrawSprite2D(
         "aquiver_cfx",
         "interaction_bg",
         position,
@@ -315,7 +315,7 @@ function Graphics:drawInteractive2D(worldPosition, position, scale, cb, sprite, 
             alpha
         }
 
-        self:drawSprite2D(
+        Graphics.DrawSprite2D(
             textureDict,
             textureName,
             position,
@@ -326,7 +326,7 @@ function Graphics:drawInteractive2D(worldPosition, position, scale, cb, sprite, 
 
     if isHovering then
         if text then
-            self:drawTextThisFrame2D(
+            Graphics.DrawText2D(
                 vector2(cursorX + 0.02, cursorY + 0.02),
                 text,
                 0.2,
