@@ -1,25 +1,21 @@
-local resourceState = GetResourceState("ox_inventory")
+local isResourceRunning = require("runtime.shared.isResourceRunning")
 
-if resourceState ~= "started" and resourceState ~= "starting" then
-    return
-end
+if not isResourceRunning("ox_inventory") then return end
 
-print("^4[Aquiver-CFX]^2 Inventory: ox_inventory")
-
-exports("AddInventoryItem", function(targetSource, id, count)
-    return exports.ox_inventory:AddItem(targetSource, id, count)
+exports("AddInventoryItem", function(targetSource, id, count, metadata, slot)
+    return exports.ox_inventory:AddItem(targetSource, id, count, metadata, slot)
 end)
 
-exports("RemoveInventoryItem", function(targetSource, id, count)
-    return exports.ox_inventory:RemoveItem(targetSource, id, count)
+exports("RemoveInventoryItem", function(targetSource, id, count, metadata, slot)
+    return exports.ox_inventory:RemoveItem(targetSource, id, count, metadata, slot)
 end)
 
 exports("HasInventoryItem", function(targetSource, id)
     return exports.ox_inventory:GetItemCount(targetSource, id) > 0
 end)
 
-exports("CanCarryItem", function(targetSource, id, count)
-    return exports.ox_inventory:CanCarryItem(targetSource, id, count)
+exports("CanCarryItem", function(targetSource, id, count, metadata)
+    return exports.ox_inventory:CanCarryItem(targetSource, id, count, metadata)
 end)
 
 exports("GetInventoryItemCount", function(targetSource, id)

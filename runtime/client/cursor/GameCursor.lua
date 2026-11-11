@@ -1,15 +1,15 @@
 local GameCursor = {}
 GameCursor._currentState = false
 
-function GameCursor:set(newState)
-    if self._currentState == newState then return end
+function GameCursor.Set(newState)
+    if GameCursor._currentState == newState then return end
 
-    self._currentState = newState
+    GameCursor._currentState = newState
 
     TriggerEvent("aqv::onCursorStateChange", newState)
 
     Citizen.CreateThread(function()
-        while self._currentState do
+        while GameCursor._currentState do
             if not IsNuiFocused() then
                 SetMouseCursorThisFrame()
             end
@@ -24,16 +24,16 @@ function GameCursor:set(newState)
     end)
 end
 
-function GameCursor:get()
-    return self._currentState
+function GameCursor.Get()
+    return GameCursor._currentState
 end
 
-function GameCursor:toggle()
-    self:set(not self:get())
+function GameCursor.Toggle()
+    return GameCursor.Set(GameCursor.Get())
 end
 
 RegisterCommand("AQV_TOGGLE_GAME_CURSOR_STATE", function()
-    GameCursor:toggle()
+    GameCursor.Toggle()
 end, false)
 
 RegisterKeyMapping("AQV_TOGGLE_GAME_CURSOR_STATE", "Game Interact Cursor", "keyboard", "m")

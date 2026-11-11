@@ -1,11 +1,13 @@
-local resourceState = GetResourceState("ox_inventory")
+local isResourceRunning = require("runtime.shared.isResourceRunning")
 
-if resourceState ~= "started" and resourceState ~= "starting" then
-    return
+if not isResourceRunning("ox_inventory") then return end
+
+local function getCount(id)
+    return exports.ox_inventory:GetItemCount(id) or 0
 end
 
-print("^4[Aquiver-CFX]^2 Inventory: ox_inventory")
-
-exports("GetInventoryItemCount", function(id)
-    return exports.ox_inventory:GetItemCount(id)
+exports("HasInventoryItem", function(id)
+    return getCount(id) > 0
 end)
+
+exports("GetInventoryItemCount", getCount)
