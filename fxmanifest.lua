@@ -18,7 +18,9 @@ client_scripts {
 }
 
 server_scripts {
-    "runtime/server/main.lua"
+    "runtime/server/main.lua",
+
+    "inventories/ox_inventory/server.lua"
 }
 
 files {
