@@ -27,7 +27,7 @@ function Framework.GetName(targetSource)
 end
 
 ---@param targetSource number
----@return string?
+---@return string
 function Framework.GetIdentifier(targetSource)
     return exports.aquiver_lib:GetIdentifier(targetSource)
 end
