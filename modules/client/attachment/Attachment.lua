@@ -80,9 +80,18 @@ function Attachment:_attach()
         self._entity,
         self._ped,
         bone,
-        data.position.x, data.position.y, data.position.z,
-        data.rotation.x, data.rotation.y, data.rotation.z,
-        false, false, data.collision == true, true, 2, true
+        data.position.x,
+        data.position.y,
+        data.position.z,
+        data.rotation.x,
+        data.rotation.y,
+        data.rotation.z,
+        false,
+        false,
+        data.collision == true,
+        true,
+        1,
+        true
     )
 end
 

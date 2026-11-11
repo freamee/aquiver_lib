@@ -243,6 +243,12 @@ end
 
 ---@param targetSource number
 ---@param id string
+function Service.Has(targetSource, id)
+    return Service.Get(targetSource, id) ~= nil
+end
+
+---@param targetSource number
+---@param id string
 function Service.Get(targetSource, id)
     return Service.GetAll(targetSource)[id]
 end

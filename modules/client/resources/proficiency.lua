@@ -5,7 +5,7 @@ function Proficiency.IsResourceStarted()
 end
 
 function Proficiency.IsReady()
-    return self:isResourceStarted()
+    return Proficiency.IsResourceStarted()
 end
 
 ---@param id string
