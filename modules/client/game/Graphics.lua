@@ -162,6 +162,87 @@ function Graphics.DrawSprite2D(textureDict, textureName, position, scale, color,
 end
 
 ---@param position vector3
+---@param dictionary string
+---@param textureName string
+---@param width number
+---@param height number
+---@param percentage number
+---@param color Color
+function Graphics.DrawSpriteMeter3D(position, dictionary, textureName, width, height, percentage, color)
+    local found, screenX, screenY = GetScreenCoordFromWorldCoord(
+        position.x,
+        position.y,
+        position.z
+    )
+
+    if found then
+        Graphics.DrawSpriteMeter2D(
+            vector2(screenX, screenY),
+            dictionary,
+            textureName,
+            width,
+            height,
+            percentage,
+            color
+        )
+    end
+end
+
+---@param position vector2
+---@param dictionary string
+---@param textureName string
+---@param width number
+---@param height number
+---@param percentage number
+---@param color? Color
+function Graphics.DrawSpriteMeter2D(position, dictionary, textureName, width, height, percentage, color)
+    color = color or Color:new(200, 200, 200, 255)
+    percentage = math.clamp(percentage, 0.0, 1.0)
+
+    local aspectRatio = GetAspectRatio(true)
+    local clippedHeight = height * percentage
+    local adjustedWidth = width * (1 / aspectRatio)
+
+    local centerY = position.y - clippedHeight / 2 + height / 2
+
+    local r, g, b, a = table.unpack(color)
+
+    RequestStreamedTextureDict(dictionary, false)
+
+    DrawSprite(
+        dictionary,
+        textureName,
+        position.x,
+        position.y,
+        adjustedWidth,
+        height,
+        0.0,
+        20,
+        20,
+        20,
+        125
+    )
+
+    DrawSpriteUv(
+        dictionary,
+        textureName,
+        position.x,
+        centerY,
+        adjustedWidth,
+        clippedHeight,
+        0.0,
+        1.0 - percentage,
+        1.0,
+        1.0,
+        0.0,
+        r,
+        g,
+        b,
+        a
+    )
+end
+
+---@param position vector3
 ---@param percentage number
 ---@param width? number
 ---@param height? number
