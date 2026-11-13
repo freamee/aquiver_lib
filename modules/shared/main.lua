@@ -8,6 +8,7 @@ AQ.Timing = require("modules.shared.timing.index")
 AQ.Tick = require("modules.shared.Tick")
 AQ.SmoothNumber = require("modules.shared.SmoothNumber")
 AQ.Color = require("modules.shared.Color")
+AQ.Log = require("modules.shared.Log")
 
 AQ.IsShowcaseServer = function()
     return GetConvarBool("aquiver_showcase_server", false)
