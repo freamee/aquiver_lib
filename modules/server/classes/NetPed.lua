@@ -1,4 +1,4 @@
-local NetEntity = require("server.classes.NetEntity")
+local NetEntity = require("modules.server.classes.NetEntity")
 
 ---@class NetPed : NetEntity
 local NetPed = lib.class("NetPed", NetEntity)

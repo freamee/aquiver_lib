@@ -1,5 +1,5 @@
-local Entity = require("client.classes.Entity")
-local lerp = require("shared.lerp")
+local Entity = require("modules.client.classes.Entity")
+local lerp = require("modules.shared.math.lerp")
 
 ---@class C_Prop : Entity
 ---@field private _moving boolean

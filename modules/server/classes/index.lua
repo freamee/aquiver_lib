@@ -1,7 +1,7 @@
 return {
-    Entity = require("server.classes.NetEntity"),
-    Ped = require("server.classes.NetPed"),
-    Player = require("server.classes.NetPlayer"),
-    Prop = require("server.classes.NetProp"),
-    Vehicle = require("server.classes.NetVehicle")
+    Entity = require("modules.server.classes.NetEntity"),
+    Ped = require("modules.server.classes.NetPed"),
+    Player = require("modules.server.classes.NetPlayer"),
+    Prop = require("modules.server.classes.NetProp"),
+    Vehicle = require("modules.server.classes.NetVehicle")
 }

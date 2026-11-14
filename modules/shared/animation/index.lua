@@ -1,5 +1,5 @@
 return {
-    Tween = require("shared.animation.Tween"),
-    Linear = require("shared.animation.Linear"),
-    Smooth = require("shared.animation.Smooth")
+    Tween = require("modules.shared.animation.Tween"),
+    Linear = require("modules.shared.animation.Linear"),
+    Smooth = require("modules.shared.animation.Smooth")
 }

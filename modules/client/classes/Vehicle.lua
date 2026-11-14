@@ -1,4 +1,4 @@
-local Entity = require("client.classes.Entity")
+local Entity = require("modules.client.classes.Entity")
 
 ---@class C_Vehicle : Entity
 local Vehicle = lib.class("C_Vehicle", Entity)

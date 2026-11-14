@@ -11,7 +11,9 @@ shared_scripts {
     '@ox_lib/init.lua',
 }
 
-dependency 'ox_lib'
+dependencies {
+    'ox_lib'
+}
 
 client_scripts {
     "runtime/client/main.lua",
