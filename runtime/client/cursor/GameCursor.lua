@@ -29,7 +29,7 @@ function GameCursor.Get()
 end
 
 function GameCursor.Toggle()
-    return GameCursor.Set(GameCursor.Get())
+    return GameCursor.Set(not GameCursor.Get())
 end
 
 RegisterCommand("AQV_TOGGLE_GAME_CURSOR_STATE", function()
