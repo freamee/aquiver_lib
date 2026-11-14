@@ -1,4 +1,4 @@
-local Color = lib.load("modules.shared.Color")
+local Color = require("modules.shared.Color")
 
 local Graphics = {}
 

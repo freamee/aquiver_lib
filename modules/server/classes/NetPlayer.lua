@@ -9,6 +9,11 @@ function NetPlayer.FromSource(playerSource)
 end
 
 ---@param playerSource number
+function NetPlayer.DoesPlayerExist(playerSource)
+    return NetPlayer.FromSource(playerSource):exists()
+end
+
+---@param playerSource number
 function NetPlayer:constructor(playerSource)
     self._playerSource = playerSource
     self._state = Player(playerSource).state
