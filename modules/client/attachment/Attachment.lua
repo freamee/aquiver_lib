@@ -1,5 +1,5 @@
-local AttachmentSfx = require("modules.client.attachment.AttachmentSfx")
-local AttachmentPtfx = require("modules.client.attachment.AttachmentPtfx")
+local AttachmentSfx = lib.load("modules.client.attachment.AttachmentSfx")
+local AttachmentPtfx = lib.load("modules.client.attachment.AttachmentPtfx")
 
 local modelUsers = {}
 

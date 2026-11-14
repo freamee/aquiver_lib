@@ -1,4 +1,4 @@
-local Linear = require("modules.shared.animation.Linear")
+local Linear = lib.load("modules.shared.animation.Linear")
 
 ---@class SmoothNumber : OxClass
 ---@field private _animation LinearAnimation

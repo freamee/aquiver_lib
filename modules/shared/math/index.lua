@@ -1,5 +1,5 @@
 return {
-    GetOffsetFromCoord = require("modules.shared.math.GetOffsetFromCoord"),
-    lerp = require("modules.shared.math.lerp"),
-    Transform = require("modules.shared.math.Transform")
+    GetOffsetFromCoord = lib.load("modules.shared.math.GetOffsetFromCoord"),
+    lerp = lib.load("modules.shared.math.lerp"),
+    Transform = lib.load("modules.shared.math.Transform")
 }

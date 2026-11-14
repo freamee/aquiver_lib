@@ -1,10 +1,10 @@
 return {
-    Blip = require("modules.client.classes.Blip"),
-    Camera = require("modules.client.classes.Camera"),
-    Entity = require("modules.client.classes.Entity"),
-    Particle = require("modules.client.classes.Particle"),
-    Ped = require("modules.client.classes.Ped"),
-    Prop = require("modules.client.classes.Prop"),
-    Vehicle = require("modules.client.classes.Vehicle"),
-    Sound = require("modules.client.classes.Sound")
+    Blip = lib.load("modules.client.classes.Blip"),
+    Camera = lib.load("modules.client.classes.Camera"),
+    Entity = lib.load("modules.client.classes.Entity"),
+    Particle = lib.load("modules.client.classes.Particle"),
+    Ped = lib.load("modules.client.classes.Ped"),
+    Prop = lib.load("modules.client.classes.Prop"),
+    Vehicle = lib.load("modules.client.classes.Vehicle"),
+    Sound = lib.load("modules.client.classes.Sound")
 }

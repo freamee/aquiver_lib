@@ -1,4 +1,4 @@
-local Attachment = require("modules.server.attachment.Attachment")
+local Attachment = lib.load("modules.server.attachment.Attachment")
 
 local Service = {}
 local eventPrefix = GetCurrentResourceName() .. "aqv:attachment:"
@@ -281,7 +281,7 @@ function Service.Publish(targetSource, id)
     return false
 end
 
-require("modules.server.attachment.requests")(Service, eventPrefix)
+lib.load("modules.server.attachment.requests")(Service, eventPrefix)
 
 RegisterNetEvent(eventPrefix .. "requestSync", function()
     local snapshot = {}

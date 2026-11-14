@@ -1,4 +1,4 @@
-local Entity = require("modules.client.classes.Entity")
+local Entity = lib.load("modules.client.classes.Entity")
 
 ---@class C_Ped : Entity
 ---@field private _entity number

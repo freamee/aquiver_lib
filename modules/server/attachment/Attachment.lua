@@ -1,5 +1,5 @@
-local AttachmentSfx = require("modules.server.attachment.AttachmentSfx")
-local AttachmentPtfx = require("modules.server.attachment.AttachmentPtfx")
+local AttachmentSfx = lib.load("modules.server.attachment.AttachmentSfx")
+local AttachmentPtfx = lib.load("modules.server.attachment.AttachmentPtfx")
 
 ---@class AQ_Attachment : OxClass
 ---@field private _targetSource number

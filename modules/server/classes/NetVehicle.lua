@@ -1,5 +1,5 @@
-local NetEntity = require("modules.server.classes.NetEntity")
-local Color = require("modules.shared.Color")
+local NetEntity = lib.load("modules.server.classes.NetEntity")
+local Color = lib.load("modules.shared.Color")
 
 ---@class NetVehicle : NetEntity
 local NetVehicle = lib.class("NetVehicle", NetEntity)

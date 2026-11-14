@@ -8,7 +8,7 @@ provide {
 }
 
 shared_scripts {
-    '@ox_lib/init.lua',
+    "@cfxlua-require/init.lua"
 }
 
 dependencies {

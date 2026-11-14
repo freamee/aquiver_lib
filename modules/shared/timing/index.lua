@@ -1,3 +1,3 @@
 return {
-    Sequence = require("modules.shared.timing.sequence")
+    Sequence = lib.load("modules.shared.timing.sequence")
 }
