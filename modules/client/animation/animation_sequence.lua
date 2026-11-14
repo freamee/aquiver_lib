@@ -21,7 +21,9 @@ end
 function AnimationSequence:stop(ped)
     self._run = nil
     self._playing = false
+
     ped = ped or self._ped
+
     self._ped = nil
 
     if ped and DoesEntityExist(ped) then

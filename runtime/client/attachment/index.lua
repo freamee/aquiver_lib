@@ -120,8 +120,11 @@ end
 ---@param ptfx string
 ---@param dictionary string
 ---@param name string
-function Service.AddPtfx(id, ptfx, dictionary, name)
-    request("AddPtfx", id, ptfx, dictionary, name)
+---@param position vector3
+---@param rotation vector3
+---@param scale number
+function Service.AddPtfx(id, ptfx, dictionary, name, position, rotation, scale)
+    request("AddPtfx", id, ptfx, dictionary, name, position, rotation, scale)
 end
 
 ---@param id string
