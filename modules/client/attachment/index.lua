@@ -1,21 +1,19 @@
 -- Attachment state and synchronization are owned by aquiver_lib runtime.
+-- Queries only expose the local player's attachments.
 local Service = {}
 
----@param targetSource number
 ---@param id string
-function Service.Get(targetSource, id)
-    return exports.aquiver_lib:AttachmentGet(targetSource, id)
+function Service.Get(id)
+    return exports.aquiver_lib:AttachmentGet(id)
 end
 
----@param targetSource number
-function Service.GetAll(targetSource)
-    return exports.aquiver_lib:AttachmentGetAll(targetSource)
+function Service.GetAll()
+    return exports.aquiver_lib:AttachmentGetAll()
 end
 
----@param targetSource number
 ---@param id string
-function Service.Has(targetSource, id)
-    return exports.aquiver_lib:AttachmentHas(targetSource, id)
+function Service.Has(id)
+    return exports.aquiver_lib:AttachmentHas(id)
 end
 
 ---@param id string

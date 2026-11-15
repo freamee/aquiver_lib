@@ -43,25 +43,23 @@ local function publish(targetSource, id, data)
     Service._attachments[targetSource] = attachments
 end
 
----@param targetSource number? Defaults to the local player.
+-- Queries only expose the local player's attachments.
 ---@param id string
 ---@return AQC_Attachment?
-function Service.Get(targetSource, id)
-    return Service.GetAll(targetSource)[id]
+function Service.Get(id)
+    return Service.GetAll()[id]
 end
 
----@param targetSource number? Defaults to the local player.
 ---@return table<string, AQC_Attachment>
-function Service.GetAll(targetSource)
-    targetSource = targetSource or GetPlayerServerId(PlayerId())
+function Service.GetAll()
+    local targetSource = GetPlayerServerId(PlayerId())
     return Service._attachments[targetSource] or {}
 end
 
----@param targetSource number? Defaults to the local player.
 ---@param id string
 ---@return boolean
-function Service.Has(targetSource, id)
-    return Service.Get(targetSource, id) ~= nil
+function Service.Has(id)
+    return Service.Get(id) ~= nil
 end
 
 -- Mutation methods request changes to the local player's server-owned attachments.
@@ -169,7 +167,7 @@ RegisterNetEvent(eventPrefix .. "clear", function(targetSource, revision)
     if not running or revision <= math.max(snapshotRevision, clearRevisions[targetSource] or -1) then return end
 
     clearRevisions[targetSource] = revision
-    local attachments = Service.GetAll(targetSource)
+    local attachments = Service._attachments[targetSource] or {}
     for id in pairs(attachments) do
         if (revisions[targetSource] and revisions[targetSource][id] or -1) <= revision then
             remove(targetSource, id)
