@@ -41,8 +41,8 @@ function Service.RemoveSfx(targetSource, id, sfx)
     return exports.aquiver_lib:AttachmentRemoveSfx(targetSource, id, sfx)
 end
 
-function Service.AddPtfx(targetSource, id, ptfx, dictionary, name)
-    return exports.aquiver_lib:AttachmentAddPtfx(targetSource, id, ptfx, dictionary, name)
+function Service.AddPtfx(targetSource, id, ptfx, dictionary, name, position, rotation, scale)
+    return exports.aquiver_lib:AttachmentAddPtfx(targetSource, id, ptfx, dictionary, name, position, rotation, scale)
 end
 
 function Service.RemovePtfx(targetSource, id, ptfx)

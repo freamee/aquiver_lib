@@ -182,18 +182,18 @@ end
 ---@param ptfx string
 ---@param dictionary string
 ---@param name string
----@param position vector3
----@param rotation vector3
----@param scale number
+---@param position? vector3
+---@param rotation? vector3
+---@param scale? number
 function Service.AddPtfx(targetSource, id, ptfx, dictionary, name, position, rotation, scale)
     local attachment = Service.Get(targetSource, id)
 
     if attachment then
         local particle = attachment:addPtfx(ptfx, dictionary, name)
 
-        particle:setPosition(position)
-        particle:setRotation(rotation)
-        particle:setScale(scale)
+        if position ~= nil then particle:setPosition(position) end
+        if rotation ~= nil then particle:setRotation(rotation) end
+        if scale ~= nil then particle:setScale(scale) end
 
         Service.Publish(targetSource, id)
 

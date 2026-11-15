@@ -379,7 +379,7 @@ function Graphics.DrawInteractive2D(worldPosition, position, scale, cb, sprite, 
     local drawColor = isHovering and Color:new(50, 50, 50, alpha) or Color:new(25, 25, 25, alpha)
 
     Graphics.DrawSprite2D(
-        "aquiver_cfx",
+        "aquiver",
         "interaction_bg",
         position,
         0.75,

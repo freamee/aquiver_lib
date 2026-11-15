@@ -2,7 +2,7 @@ local Cursor = require("runtime.client.cursor.GameCursor")
 local Sound = require("runtime.client.sound.index")
 local Attachment = require("runtime.client.attachment.index")
 
-local txd = CreateRuntimeTxd("aquiver_lib")
+local txd = CreateRuntimeTxd("aquiver")
 CreateRuntimeTextureFromImage(txd, "interaction_bg", "txd/interaction_bg.png")
 
 -- Attachment
@@ -61,6 +61,9 @@ exports("PlaySoundAtNet", function(...)
 end)
 RegisterNetEvent("aqv:sound:playAt", function(...)
     return Sound.PlayAt(...)
+end)
+RegisterNetEvent("aqv:sound:playNet", function(...)
+    return Sound.PlayAtNet(...)
 end)
 
 -- Cursor
