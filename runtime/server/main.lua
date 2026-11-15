@@ -12,3 +12,16 @@ end
 exports("PlaySoundAt", function(...)
     return Sound.PlayAt(...)
 end)
+
+RegisterNetEvent("aqv:sound:playNet", function(position, range, audioName, audioRef)
+    local playerSource = source
+    local dimension = GetPlayerRoutingBucket(playerSource)
+
+    Sound.PlayAt(
+        position,
+        dimension,
+        range,
+        audioName,
+        audioRef
+    )
+end)
