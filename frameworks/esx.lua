@@ -15,15 +15,14 @@ exports("AddCash", function(targetSource, count)
     local player = ESX.GetPlayerFromId(targetSource)
     if not player then return false end
 
-    -- ESX's money methods return nil after a successful mutation.
-    return player.addMoney(count, "aquiver_lib") ~= false
+    return player.addMoney(count, "aquiver_lib")
 end)
 
 exports("RemoveCash", function(targetSource, count)
     local player = ESX.GetPlayerFromId(targetSource)
     if not player or player.getMoney() < count then return false end
 
-    return player.removeMoney(count, "aquiver_lib") ~= false
+    return player.removeMoney(count, "aquiver_lib")
 end)
 
 exports("GetName", function(targetSource)
