@@ -42,6 +42,11 @@ function SmoothNumber:setTarget(target)
     self._animation:set(target, duration)
 end
 
+---@param value number
+function SmoothNumber:forceSet(value)
+    self._animation:set(value, 0)
+end
+
 ---@return number
 function SmoothNumber:get()
     return self._animation:get()
