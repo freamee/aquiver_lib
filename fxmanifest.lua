@@ -3,6 +3,9 @@ game 'gta5'
 version "2.0"
 lua54 "yes"
 
+-- A tokenless page is transparent. DUI instances use this resource's NUI callback.
+ui_page "dui/interaction-prompt/index.html"
+
 provide {
 
 }
@@ -44,6 +47,7 @@ server_scripts {
 
 files {
     "txd/**/*",
+    "dui/interaction-prompt/*",
 
     -- Runtime
     "runtime/client/**/*",

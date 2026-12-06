@@ -1,0 +1,196 @@
+@font-face {
+    font-family: Rajdhani;
+    src: url("Rajdhani-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-display: swap;
+}
+
+@property --hold-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+    user-select: none;
+}
+
+.prompt {
+    --ink: #141719;
+    --label: #a6aaad;
+    --key-accent: #92989d;
+
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 26px;
+    font: 700 41px/1.1 Rajdhani, Arial, sans-serif;
+}
+
+.prompt:not(.ready) {
+    visibility: hidden;
+}
+
+.target-title {
+    flex: 0 0 38px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #f0f3e7;
+    font-size: 30px;
+    line-height: 38px;
+    letter-spacing: .06em;
+    text-shadow: 0 2px 4px #000;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    max-width: 100%;
+}
+
+.siblings {
+    display: contents;
+}
+
+.prompt.menu .choice {
+    width: min(100%, 620px);
+    height: 84px;
+    flex-shrink: 0;
+    justify-content: flex-start;
+}
+
+.sibling .label,
+.sibling::before {
+    opacity: .68;
+}
+
+.sibling::before {
+    content: "";
+    flex: 0 0 70px;
+    height: 10px;
+    background: radial-gradient(circle, var(--key-accent) 0 4px, transparent 5px);
+}
+
+.keycap {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    border: 3px solid var(--key-accent);
+    border-radius: 50%;
+    background: #202326ec;
+    color: var(--key-accent);
+    box-shadow: 0 0 0 2px var(--ink), 0 4px 9px #0007;
+    font: inherit;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.label {
+    font-size: 34px;
+    min-width: 0;
+    padding-inline: 3px;
+    overflow: hidden;
+    color: var(--label);
+    letter-spacing: .015em;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -webkit-text-stroke: 4px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0 3px 5px #000a;
+}
+
+.prompt.active {
+    --label: #f0f3e7;
+    --key-accent: #5ecfc4;
+}
+
+.prompt.active .keycap {
+    border-color: var(--key-accent);
+    box-shadow: 0 0 0 2px var(--ink), 0 0 16px #5ecfc480, 0 4px 9px #0007;
+}
+.prompt.active:not(.hold) .keycap,
+.prompt.completed .keycap {
+    background: var(--key-accent);
+    color: var(--ink);
+}
+
+.key-progress {
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: conic-gradient(var(--key-accent) var(--hold-angle), #92989d44 0deg);
+    mask-image: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    visibility: hidden;
+}
+
+.prompt.hold .key-progress {
+    visibility: visible;
+}
+
+.prompt.menu.can-up .keycap::before,
+.prompt.menu.can-down .keycap::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    filter: drop-shadow(0 1px 2px #000c);
+    pointer-events: none;
+}
+
+.prompt.menu.can-up .keycap::before {
+    top: -21px;
+    border-bottom: 8px solid var(--key-accent);
+}
+
+.prompt.menu.can-down .keycap::after {
+    bottom: -21px;
+    border-top: 8px solid var(--key-accent);
+}
+.action-caption {
+    position: relative;
+    min-width: 0;
+}
+
+.action-caption .label {
+    display: block;
+}
+
+.input-mode {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 3px;
+    color: var(--key-accent);
+    font-size: 25px;
+    line-height: 1;
+    letter-spacing: .04em;
+    text-shadow: 0 1px 3px #000;
+    pointer-events: none;
+}

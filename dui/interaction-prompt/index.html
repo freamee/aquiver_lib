@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interaction prompt</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="prompt" id="prompt">
+        <div class="target-title" id="target-title" hidden></div>
+        <div class="siblings" id="before"></div>
+        <div class="choice current">
+            <kbd class="keycap">
+                <span id="key">E</span>
+                <span class="key-progress" id="key-progress" aria-hidden="true"></span>
+            </kbd>
+            <div class="action-caption">
+                <span class="label" id="label"></span>
+                <span class="input-mode" id="input-mode">PRESS</span>
+            </div>
+        </div>
+        <div class="siblings" id="after"></div>
+    </div>
+</body>
+
+</html>

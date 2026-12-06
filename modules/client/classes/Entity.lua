@@ -118,6 +118,48 @@ function Actor:setHeading(heading)
     SetEntityHeading(self._entity, heading)
 end
 
+---@param animDictionary string
+---@param animName string
+---@param loop boolean
+---@param holdLastFrame boolean
+---@param driveToPose boolean
+---@param flag number
+function Actor:playEntityAnim(animDictionary, animName, loop, holdLastFrame, driveToPose, flag)
+    PlayEntityAnim(
+        self._entity,
+        animName,
+        animDictionary,
+        8.0,
+        loop,
+        holdLastFrame,
+        driveToPose,
+        0.0,
+        flag
+    )
+end
+
+---@param animDictionary string
+---@param animName string
+function Actor:stopAnim(animDictionary, animName)
+    StopEntityAnim(
+        self._entity,
+        animName,
+        animDictionary,
+        2
+    )
+end
+
+---@param animDictionary string
+---@param animName string
+function Actor:isPlayingAnim(animDictionary, animName)
+    return IsEntityPlayingAnim(
+        self._entity,
+        animDictionary,
+        animName,
+        3
+    )
+end
+
 ---@param newState boolean
 function Actor:setVisibleState(newState)
     SetEntityVisible(self._entity, newState, newState)
