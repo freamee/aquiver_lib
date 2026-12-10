@@ -205,8 +205,6 @@ function Graphics.DrawSpriteMeter2D(position, dictionary, textureName, width, he
 
     local centerY = position.y - clippedHeight / 2 + height / 2
 
-    local r, g, b, a = table.unpack(color)
-
     RequestStreamedTextureDict(dictionary, false)
 
     DrawSprite(
@@ -220,7 +218,7 @@ function Graphics.DrawSpriteMeter2D(position, dictionary, textureName, width, he
         20,
         20,
         20,
-        125
+        200
     )
 
     DrawSpriteUv(
@@ -235,10 +233,10 @@ function Graphics.DrawSpriteMeter2D(position, dictionary, textureName, width, he
         1.0,
         1.0,
         0.0,
-        r,
-        g,
-        b,
-        a
+        color:getR(),
+        color:getG(),
+        color:getB(),
+        color:getA()
     )
 end
 

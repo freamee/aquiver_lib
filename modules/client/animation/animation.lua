@@ -118,6 +118,26 @@ function Animation:setBlendSpeed(blendIn, blendOut)
 end
 
 ---@param ped number
+---@param time number
+function Animation:setCurrentTime(ped, time)
+    SetEntityAnimCurrentTime(
+        ped,
+        self._dictionary,
+        self._name,
+        time
+    )
+end
+
+---@param ped number
+function Animation:getCurrentTime(ped)
+    return GetEntityAnimCurrentTime(
+        ped,
+        self._dictionary,
+        self._name
+    )
+end
+
+---@param ped number
 ---@param shouldCancel? fun(): boolean
 ---@param flag? number Override for this playback only.
 ---@return boolean started
