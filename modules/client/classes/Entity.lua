@@ -17,6 +17,14 @@ function Actor:exists()
     return DoesEntityExist(self._entity)
 end
 
+function Actor:isOnScreen()
+    return IsEntityOnScreen(self._entity)
+end
+
+function Actor:isOccluded()
+    return IsEntityOccluded(self._entity)
+end
+
 function Actor:getModelHash()
     return GetEntityModel(self._entity)
 end
@@ -28,6 +36,16 @@ end
 
 function Actor:activatePhysics()
     ActivatePhysics(self._entity)
+end
+
+---@param newState boolean
+function Actor:setDynamic(newState)
+    SetEntityDynamic(self._entity, newState)
+end
+
+---@param newState boolean
+function Actor:setHasGravity(newState)
+    SetEntityHasGravity(self._entity, newState)
 end
 
 function Actor:getStatebag()

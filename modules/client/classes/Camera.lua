@@ -22,6 +22,10 @@ function Camera:constructor()
     )
 end
 
+function Camera:exists()
+    return DoesCamExist(self._entity)
+end
+
 function Camera:getIsActive()
     return IsCamActive(self._entity)
 end
