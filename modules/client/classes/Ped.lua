@@ -21,4 +21,24 @@ function Ped:constructor(modelHash, quaternion)
     )
 end
 
+---@param newState boolean
+function Ped:setInvincibleState(newState)
+    SetEntityInvincible(self._entity, newState)
+end
+
+---@param newState boolean
+function Ped:setBlockingOfNonTemporaryEvents(newState)
+    SetBlockingOfNonTemporaryEvents(self._entity, newState)
+end
+
+---@param scenarioName string
+function Ped:startScenario(scenarioName)
+    TaskStartScenarioInPlace(
+        self._entity,
+        scenarioName,
+        0,
+        true
+    )
+end
+
 return Ped

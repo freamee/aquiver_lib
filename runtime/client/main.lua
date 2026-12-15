@@ -5,6 +5,13 @@ local Attachment = require("runtime.client.attachment.index")
 local txd = CreateRuntimeTxd("aquiver")
 CreateRuntimeTextureFromImage(txd, "interaction_bg", "txd/interaction_bg.png")
 
+RegisterNUICallback("interactionPromptReady", function(data, cb)
+    if type(data) == "table" and type(data.token) == "string" then
+        TriggerEvent("aquiver_lib:interactionPromptReady", data.token)
+    end
+    cb({ ok = true })
+end)
+
 -- Attachment
 exports("AttachmentHas", function(...)
     return Attachment.Has(...)

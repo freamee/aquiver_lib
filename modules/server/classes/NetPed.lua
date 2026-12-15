@@ -25,4 +25,14 @@ function NetPed:constructor(entity)
     self:super(entity)
 end
 
+function NetPed:setComponentVariation(component, drawable, texture)
+    SetPedComponentVariation(
+        self:getScriptId(),
+        component,
+        drawable,
+        texture,
+        0
+    )
+end
+
 return NetPed

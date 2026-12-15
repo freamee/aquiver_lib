@@ -1,1 +1,3 @@
-return require("modules.client.interaction.InteractionManager")
+return {
+    WorldInteraction = require("modules.client.interaction.WorldInteraction")
+}
